@@ -36,7 +36,9 @@ PASS English and Arabic enquiries preserve seller, reference and requested amoun
 PASS Positive whole-unit quantities only
 PASS Calendar reminder rolls into the following year
 PASS Wrong items, unfinished attempts and wrong quantities fail
-10 software checks passed. No participant sessions created.
+PASS Unplanned cards require an explicit quantity and retain no default
+PASS A card carries its own quantity into review, without changing its QR
+12 software checks passed. No participant sessions created.
 594 generated enquiries matched the correct stall, product and quantity.
 12 calendar entries retained product details and the 30-day interval.
 Scoring matrix of 120 cases accepted 3 valid combinations and rejected 117 invalid ones.

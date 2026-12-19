@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
 const code=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
-const {samples,qr,contact,calendar,draft,verdict}=new Function(code+';return {samples,qr,contact,calendar,draft,verdict}')();
+const {samples,qr,contact,calendar,draft,verdict,validQuantity,planned,review}=new Function(code+';return {samples,qr,contact,calendar,draft,verdict,validQuantity,planned,review}')();
 let count=0;
 function test(label,f){f();count++;console.log('PASS',label)}
 const c=samples[0];
@@ -32,5 +32,17 @@ test('Calendar reminder rolls into the following year',()=>{
 test('Wrong items, unfinished attempts and wrong quantities fail',()=>{
  const t={saved:true,chosen:'B07',target:'B07',quantity:3,requested:3};
  assert(verdict(t));for(const patch of [{chosen:'NONE'},{quantity:1},{chosen:'A12'},{saved:false}])assert(!verdict({...t,...patch}));
+});
+test('Unplanned cards require an explicit quantity and retain no default',()=>{
+ for(const x of [undefined,null,'',0,-1,1.5,100,NaN,'2'])assert.equal(planned({...c,planned:x}),'');
+ assert(review(c,NaN).includes('Choose quantity'));
+});
+test('A card carries its own quantity into review, without changing its QR',()=>{
+ for(const [i,item] of samples.entries()){
+  const qty=[2,3,1][i],copy=JSON.parse(JSON.stringify({...item,planned:qty}));
+  assert.equal(planned(copy),qty);assert.equal(contact(copy),contact(item));
+  const line=review(copy,planned(copy));
+  for(const part of [item.code,item.name,item.item,'× '+qty,'AED '+(qty*item.price).toFixed(2)])assert(line.includes(part));
+ }
 });
 console.log(count+' software checks passed. No participant sessions created.');

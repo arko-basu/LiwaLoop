@@ -2,9 +2,11 @@
 
 **[Open the live app](https://arko-basu.github.io/LiwaLoop/)** · [Try the user test](https://arko-basu.github.io/LiwaLoop/#test) · [User test results](TESTS.md) · [Software checks](SOFTWARE-TESTS.md)
 
-**What we observed.** Both visitors saved the requested product. One found the right maker again. Neither completed a fully correct draft, and both final quantities were one. The next design change focuses on keeping the selected product and quantity together.
+**Original test.** Both visitors saved the requested product. One found the right maker again. Neither completed a fully correct draft, and both final quantities were one. Both outcomes are included in the report.
 
 The 46-second walkthrough uses fictional makers. It shows the working app, including the contact QR and the saved-card enquiry.
+
+**Try the update.** Enter 2 in **Quantity to remember** before saving the A12 dates. Open **Saved → Draft enquiry** and check that A12, the date pack, two units and AED 70 appear together. Try a different card without saving a quantity. Copying is disabled until you choose one. The recording below shows the original interface.
 
 ![Liwa Loop walkthrough](walkthrough.gif)
 

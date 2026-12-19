@@ -31,4 +31,8 @@ Both drafts ended at quantity one, the original default. The logs cannot tell us
 
 The test did not measure QR scanning, enquiries sent, sales or return visits. An independent pilot with a willing producer could track stall-coded enquiries and actual repeat orders separately.
 
+## Changes after the test
+
+The revised app lets a visitor save an optional planned quantity with a product. If no quantity was saved, the draft starts blank and the visitor must enter a quantity before copying. A review line displays the stall, maker, product, quantity and indicative total together. The user test uses the same controls. The original scores stand until a new volunteer trial. New exports mark the interface version for each session. Future comparisons should keep the two versions separate.
+
 [App version used for this test](https://github.com/arko-basu/LiwaLoop/blob/409bb1a14c3642fa0c0cdf31ef8ad967d304cc93/index.html) · [Separate software checks](SOFTWARE-TESTS.md) · [Live app](https://arko-basu.github.io/LiwaLoop/)

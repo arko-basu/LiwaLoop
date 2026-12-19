@@ -8,7 +8,9 @@ Tatweer Hackathon · Track 2, Community · Al Dhafra
 
 **[Open the live app](https://arko-basu.github.io/LiwaLoop/)** · [Try the user test](https://arko-basu.github.io/LiwaLoop/#test) · [User test results](TESTS.md) · [Software checks](SOFTWARE-TESTS.md)
 
-**What we observed.** Both visitors saved the requested product. One found the right maker again. Neither completed a fully correct draft, and both final quantities were one. The next design change focuses on keeping the selected product and quantity together.
+**What we observed in the first version.** Both visitors saved the requested product. One found the right maker again. Neither completed a fully correct draft, and both final quantities were one. Both outcomes are included in the report.
+
+**What changed.** The revised app lets a visitor save an optional planned quantity with a product. If no quantity was saved, the draft starts blank and the visitor must enter a quantity before copying. A review line displays the stall, maker, product, quantity and indicative total together. The user test uses the same controls. The original scores stand until a new volunteer trial.
 
 [Watch the demo](DEMO.md) · [Open the 46-second MP4](LiwaLoop-demo.mp4) · [Open the app source](index.html)
 

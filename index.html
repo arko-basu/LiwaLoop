@@ -70,6 +70,11 @@ p{color:var(--muted)}
 .stub .price{font-weight:650;margin-top:7px}
 .bottom{padding:19px 28px 24px;border-top:2px dashed #dfd4c5}
 .bottom .small{margin-top:10px}
+.plan{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px;background:#f7f0e1;padding:11px 14px;border-radius:12px}
+.plan input[type=number]{width:95px}
+.planned{display:inline-block;margin-top:5px;color:#73351d;font-weight:700;font-size:13px}
+.review{font-weight:650;color:#4a273d;overflow-wrap:anywhere}
+@media print{.plan{display:none}}
 .actions{gap:8px}
 .actions button{flex:1 1 auto}
 .under{margin-top:21px}
@@ -124,7 +129,7 @@ details summary{cursor:pointer;font-weight:600}
 <div><div id="ticket"></div><div id="ask" class="panel stack under" hidden></div></div>
 </div></section>
 <section class="narrow" id="study" hidden>
-<div class="hero"><div><span class="eyebrow">Usability test &nbsp; / &nbsp; Fictional stalls</span><h1>Back from Liwa</h1><p>Can a visitor return to the right maker and draft an accurate enquiry?</p></div></div>
+<div class="hero"><div><span class="eyebrow">User test · Revision 2 &nbsp; / &nbsp; Fictional stalls</span><h1>Back from Liwa</h1><p>Can a visitor return to the right maker and draft an accurate enquiry?</p></div></div>
 <div id="exercise" class="panel stack"></div><div class="panel stack under" id="record" hidden></div></section>
 <footer><div class="row"><span>Liwa Loop &nbsp; / &nbsp; Al Dhafra, UAE</span><span>Works offline · No account or payments</span></div></footer>
 </main>
@@ -147,8 +152,11 @@ function contact(c){
  return ['BEGIN:VCARD','VERSION:3.0','N:'+label+';;;;','FN:'+label,
  ...(c.phone?['TEL;TYPE=WORK,VOICE:'+c.phone]:[]),'NOTE:'+escapeField(note),'END:VCARD',''].join(crlf);
 }
+function validQuantity(n){return Number.isInteger(n)&&n>=1&&n<=99}
+function planned(c){return validQuantity(c.planned)?c.planned:''}
+function review(c,n){return c.code+' · '+c.name+' · '+c.item+(validQuantity(n)?' × '+n+' · AED '+(c.price*n).toFixed(2):' · Choose quantity')}
 function draft(c,n,ar=false){
- if(!Number.isInteger(n)||n<1||n>99)throw Error('Use a quantity from 1 to 99.');
+ if(!validQuantity(n))throw Error('Use a quantity from 1 to 99.');
  if(ar)return 'مرحباً '+c.name+'، تعرفت عليكم في ليوا عند الكشك '+c.code+'. هل المنتج «'+c.item+'» متوفر بكمية '+n+'؟ أرجو تأكيد السعر وخيارات التوصيل أو الاستلام. شكراً لكم.';
  return 'Hello '+c.name+', I visited stall '+c.code+' in Liwa. Do you have '+c.item+' available? Quantity: '+n+'. Please confirm the current price and delivery or pickup options. Thank you!';
 }
@@ -248,8 +256,16 @@ const safe=c=>c&&typeof c.name==='string'&&typeof c.item==='string'&&typeof c.ar
 let saved=read('saved').filter(safe),view='browse',current=samples[0],custom=null;
 let logs=read('tasks').filter(t=>t&&Number.isFinite(t.seconds)&&Number.isInteger(t.quantity)&&(t.chosen==='NONE'||samples.some(c=>c.code===t.chosen))&&samples.some(c=>c.code===t.target)&&[1,2,3].includes(t.requested)&&Array.isArray(t.kept)&&t.kept.every(code=>samples.some(c=>c.code===code)));
 const same=(a,b)=>a&&b&&contact(a)===contact(b);
+function planning(id){
+ return '<label class="plan">Quantity to remember (optional)<input id="'+id+'" type="number" inputmode="numeric" min="1" max="99" step="1" placeholder="1–99"></label>'
+}
+function readPlan(id){
+ const el=$(id);
+ if(!el.reportValidity())return null;
+ return el.value===''?'':el.valueAsNumber;
+}
 function choice(c,i,active=false){
- return '<button type="button" class="choice'+(active?' selected':'')+'" data-i="'+i+'">'+mark(c.style)+'<span><span class="tag">'+esc(c.code)+' &nbsp; / &nbsp; '+esc(c.area)+'</span><strong>'+esc(c.name)+'</strong><span class="product">'+esc(c.item)+'</span></span><span class="arrow">›</span></button>';
+ return '<button type="button" class="choice'+(active?' selected':'')+'" data-i="'+i+'">'+mark(c.style)+'<span><span class="tag">'+esc(c.code)+' &nbsp; / &nbsp; '+esc(c.area)+'</span><strong>'+esc(c.name)+'</strong><span class="product">'+esc(c.item)+'</span>'+(planned(c)?'<span class="planned">Planned quantity · '+planned(c)+'</span>':'')+'</span><span class="arrow">›</span></button>';
 }
 function nav(target){
  view=target;$('market').hidden=view==='study';$('study').hidden=view!=='study';
@@ -279,16 +295,17 @@ function redraw(){
  const c=current,has=saved.some(x=>same(c,x));
  $('ticket').innerHTML='<article class="ticket"><div class="ticket-top"><div><span class="eyebrow">Stall '+esc(c.code)+' &nbsp; / &nbsp; '+esc(c.area)+'</span><h2>'+esc(c.name)+'</h2><p>'+ (c.sample?'Sample maker · No live contact':esc(c.phone))+'</p></div>'+mark(c.style)+'</div>'+
  '<div class="stub"><div><span class="eyebrow">Keep this product</span><h3>'+esc(c.item)+'</h3><div class="price">AED '+esc(c.price)+(c.sample?' · Example price':' · At the stall')+'</div><p class="hint">Scan to save the contact. Look in the contact notes for the product, price and stall code.</p></div><div class="qr">'+showQR(c)+'Contact QR · vCard</div></div>'+
- '<div class="bottom"><div class="actions">'+(view==='wallet'?'<button id="again" class="hot">Draft enquiry →</button>':has?'<button id="open" class="dark">View saved card →</button>':'<button id="saveCard" class="hot">＋ Save card</button>')+
+ '<div class="bottom">'+(view==='wallet'?(planned(c)?'<div class="note review" style="margin-bottom:14px">'+esc(review(c,planned(c)))+'</div>':''):has?'':planning('remember'))+'<div class="actions">'+(view==='wallet'?'<button id="again" class="hot">Draft enquiry →</button>':has?'<button id="open" class="dark">View saved card →</button>':'<button id="saveCard" class="hot">＋ Save card</button>')+
  '<button id="vcard">Download contact</button>'+(view==='wallet'?'<button id="remind">30-day reminder</button>':'<button id="print">Print card</button>')+'</div>'+
  '<p class="small">'+(view==='wallet'?'Import the calendar file to set a reminder. No messages are sent.':c.sample?'Fictional example. To use a real approved contact, select Make a card.':'Please confirm the public phone number before sharing.')+'</p>'+
  (view==='wallet'?'<button class="plain under" id="remove">Remove from saved</button>':'')+'</div></article>';
  $('vcard').onclick=()=>file('Liwa-'+c.code+'.vcf','text/vcard;charset=utf-8',contact(c));
  if($('print'))$('print').onclick=()=>window.print();
  if($('saveCard'))$('saveCard').onclick=()=>{
-  saved.unshift(c);const ok=store('saved',saved);redraw();toast(ok?'Saved to this browser. Open Saved to find it again.':'Saved in this tab only. Download the contact before closing.');
+  const qty=readPlan('remember');if(qty===null)return;
+  saved.unshift({...c,planned:qty});const ok=store('saved',saved);redraw();toast(ok?'Saved to this browser. Open Saved to find it again.':'Saved in this tab only. Download the contact before closing.');
  };
- if($('open'))$('open').onclick=()=>{nav('wallet');current=c;redraw()};
+ if($('open'))$('open').onclick=()=>{const match=saved.find(x=>same(x,c));nav('wallet');current=match;redraw()};
  if($('again'))$('again').onclick=()=>enquiry(c);
  if($('remind'))$('remind').onclick=()=>{file('Liwa-'+c.code+'.ics','text/calendar;charset=utf-8',calendar(c));toast('Import the downloaded event into your calendar.')};
  if($('remove'))$('remove').onclick=()=>{if(!confirm('Remove this saved card from this browser?'))return;saved=saved.filter(x=>!same(x,c));store('saved',saved);current=saved[0];redraw()};
@@ -296,13 +313,14 @@ function redraw(){
 function enquiry(c){
  $('ask').hidden=false;
  $('ask').innerHTML='<div class="row"><h2>Ask the maker</h2><span class="badge">Draft only</span></div>'+
- '<div class="pair"><label>Quantity<input id="qty" type="number" min="1" max="99" value="1" required></label><label>Message language<select id="lang"><option value="en">English</option><option value="ar">العربية</option></select></label></div>'+
- '<div id="estimate" class="small"></div><textarea aria-label="Draft enquiry" id="message" readonly></textarea><div class="actions"><button id="copyDraft" class="dark">Copy enquiry</button></div><p class="small">'+(c.sample?'Practice only. This fictional stall has no contact number.':'Send manually to the approved contact if you wish. Confirm all details with the seller.')+'</p>';
+ '<div class="pair"><label>Quantity<input id="qty" type="number" inputmode="numeric" min="1" max="99" placeholder="Enter quantity" value="'+planned(c)+'" required></label><label>Message language<select id="lang"><option value="en">English</option><option value="ar">العربية</option></select></label></div>'+
+ '<div id="summary" class="note review" aria-live="polite"></div><div id="estimate" class="small"></div><textarea aria-label="Draft enquiry" id="message" readonly></textarea><div class="actions"><button id="copyDraft" class="dark">Copy enquiry</button></div><p class="small">'+(c.sample?'Practice only. This fictional stall has no contact number.':'Send manually to the approved contact if you wish. Confirm all details with the seller.')+'</p>';
  function refresh(){
   const n=$('qty').valueAsNumber,ar=$('lang').value==='ar',ok=Number.isInteger(n)&&n>0&&n<=99;
+  $('summary').textContent=review(c,n);
   $('message').dir=ar?'rtl':'ltr';$('message').lang=ar?'ar':'en';
   $('message').value=ok?draft(c,n,ar):'';
-  $('estimate').textContent=ok?'At the listed price · AED '+(n*c.price).toFixed(2)+' before delivery. Ask for the current price.':'Enter a whole number from 1 to 99.';
+  $('estimate').textContent=ok?'Review the stall, product and quantity before copying. Total excludes delivery. Ask for the current price.':'Enter a whole number from 1 to 99.';
   $('copyDraft').disabled=!ok;$('copyDraft').textContent='Copy enquiry';
  }
  $('qty').oninput=$('lang').onchange=refresh;$('copyDraft').onclick=()=>copy('message','copyDraft');refresh();$('ask').scrollIntoView({block:'nearest'});
@@ -325,7 +343,7 @@ function studyHome(){
  $('agree').onchange=()=>$('go').disabled=!$('agree').checked;
  $('go').onclick=()=>{
   const i=logs.length%3;
-  session={at:new Date().toISOString(),target:samples[i].code,requested:[2,3,1][i],kept:[samples[(i+1)%3].code],start:performance.now()};
+  session={version:2,plans:{},at:new Date().toISOString(),target:samples[i].code,requested:[2,3,1][i],kept:[samples[(i+1)%3].code],start:performance.now()};
   $('record').hidden=true;booth();
  };
  showRecord();
@@ -337,20 +355,20 @@ function booth(){
  '<div class="actions"><button id="home" class="dark">Leave market →</button><button id="stop">Cancel test</button></div>';
  $('exercise').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
   const c=samples[Number(b.dataset.i)],has=session.kept.includes(c.code);
-  $('testerCard').innerHTML='<div class="note row"><div><strong>'+esc(c.name)+'</strong><br>'+esc(c.item)+' · AED '+c.price+'</div><button id="keep" class="hot" '+(has?'disabled':'')+'>'+(has?'Saved':'＋ Save card')+'</button></div>';
-  $('keep').onclick=()=>{session.kept.push(c.code);b.classList.add('selected');$('keep').textContent='Saved';$('keep').disabled=true};
+  $('testerCard').innerHTML='<div class="note stack"><div><strong>'+esc(c.name)+'</strong><br>'+esc(c.item)+' · AED '+c.price+'</div>'+(has?'':planning('rememberTest'))+'<button id="keep"  class="hot" '+(has?'disabled':'')+'>'+(has?'Saved':'＋ Save card')+'</button></div>';
+  $('keep').onclick=()=>{const qty=readPlan('rememberTest');if(qty===null)return;session.plans[c.code]=qty;$('rememberTest').disabled=true;session.kept.push(c.code);b.classList.add('selected');$('keep').textContent='Saved';$('keep').disabled=true};
  });
  $('home').onclick=atHome;$('stop').onclick=studyHome;
 }
 function atHome(){
- const list=samples.filter(c=>session.kept.includes(c.code));
+ const list=samples.filter(c=>session.kept.includes(c.code)).map(c=>({...c,planned:session.plans[c.code]}));
  $('exercise').innerHTML='<span class="eyebrow">2 / 2 · Back home</span><h2>Find your maker and draft the enquiry</h2><p>Use the saved cards below. Choose the product and quantity you were asked for earlier.</p>'+
  '<div class="tight">'+list.map((c,i)=>choice(c,i)).join('')+'</div><div id="testerDraft" class="stack"></div><div class="actions"><button id="unable">I couldn’t complete it</button><button id="stop">Cancel test</button></div>';
  $('exercise').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
   const c=list[Number(b.dataset.i)];
   $('exercise').querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('selected',b===x));
-  $('testerDraft').innerHTML='<label>Quantity<input id="testqty" type="number" min="1" max="99" value="1"></label><div id="preview" class="note"></div><button id="lock" class="hot">Finish draft</button>';
-  const refresh=()=>{const n=$('testqty').valueAsNumber,ok=Number.isInteger(n)&&n>0&&n<=99;$('preview').textContent=ok?draft(c,n):'Enter 1 to 99 whole units.';$('lock').disabled=!ok};
+  $('testerDraft').innerHTML='<label>Quantity<input id="testqty" inputmode="numeric" type="number" min="1" max="99" placeholder="Enter quantity" value="'+planned(c)+'" required></label><div id="testSummary" class="note review" aria-live="polite"></div><div id="preview" class="note"></div><button id="lock" class="hot">Finish draft</button>';
+  const refresh=()=>{const n=$('testqty').valueAsNumber,ok=Number.isInteger(n)&&n>0&&n<=99;$('testSummary').textContent=review(c,n);$('preview').textContent=ok?draft(c,n):'Enter 1 to 99 whole units.';$('lock').disabled=!ok};
   $('testqty').oninput=refresh;refresh();
   $('lock').onclick=()=>feedback(c.code,$('testqty').valueAsNumber);
  });
@@ -373,10 +391,10 @@ function studyText(){
 }
 function report(){
  const c=counts();
- let s='# Liwa Loop | Visitor test\n\nExported '+new Date().toISOString()+' UTC. Fictional stalls. Each new session receives a product and quantity. One distractor card is already saved. Time runs from start to finishing a draft or reporting difficulty.\n\nCorrect card saved: '+c.saved+'/'+c.n+'. Correct seller, product and quantity: '+c.correct+'/'+c.n+'. Mean time: '+c.mean+' seconds.\n\n';
+ let s='# Liwa Loop | Visitor test\n\nExported '+new Date().toISOString()+' UTC. Compare interface versions separately. Fictional stalls. Each new session receives a product and quantity. One distractor card is already saved. Time runs from start to finishing a draft or reporting difficulty.\n\nCorrect card saved: '+c.saved+'/'+c.n+'. Correct seller, product and quantity: '+c.correct+'/'+c.n+'. Mean time: '+c.mean+' seconds.\n\n';
  logs.forEach((t,i)=>{
   const safeText=v=>String(v||'').replace(/[^\p{L}\p{N} .:?!,-]/gu,' ');
-  s+='## Visitor '+(i+1)+' | '+safeText(t.at)+'\n\nRequested '+t.target+' × '+t.requested+'. Wallet at departure: '+t.kept.join(', ')+'. Final choice: '+t.chosen+' × '+t.quantity+'. '+(verdict(t)?'Correct':'Incomplete or incorrect')+'. '+t.seconds+' seconds.\n\n';
+  s+='## Visitor '+(i+1)+' | '+safeText(t.at)+'\n\nInterface version '+(t.version===2?'2 (quantity planning)':'1 (original)')+'.\n\nRequested '+t.target+' × '+t.requested+'. Wallet at departure: '+t.kept.join(', ')+'. Final choice: '+t.chosen+' × '+t.quantity+'. '+(verdict(t)?'Correct':'Incomplete or incorrect')+'. '+t.seconds+' seconds.\n\n';
   if(t.note)s+='Comment (punctuation filtered): '+safeText(t.note)+'\n\n';
  });
  return s+'A12 = Khalas dates. B07 = woven palm basket. C03 = handmade coffee cup. NONE = could not complete.\n\nSelf-recorded usability results. This short exercise does not verify identity, QR scanning, long-term retention, actual enquiries, partnerships or sales.\n';
