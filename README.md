@@ -6,7 +6,9 @@ Tatweer Hackathon · Track 2, Community · Al Dhafra
 
 ## Working demo
 
-**[Open the live app](https://arko-basu.github.io/LiwaLoop/)** · [Try the user test](https://arko-basu.github.io/LiwaLoop/#test) · [See the software results](SOFTWARE-TESTS.md)
+**[Open the live app](https://arko-basu.github.io/LiwaLoop/)** · [Try the user test](https://arko-basu.github.io/LiwaLoop/#test) · [User test results](TESTS.md) · [Software checks](SOFTWARE-TESTS.md)
+
+**What we observed.** Both visitors saved the requested product. One found the right maker again. Neither completed a fully correct draft, and both final quantities were one. The next design change focuses on keeping the selected product and quantity together.
 
 [Watch the demo](DEMO.md) · [Open the 46-second MP4](LiwaLoop-demo.mp4) · [Open the app source](index.html)
 

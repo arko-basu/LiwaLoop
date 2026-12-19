@@ -1,6 +1,8 @@
 # From a Liwa stall to a follow-up at home
 
-**[Open the live app](https://arko-basu.github.io/LiwaLoop/)** · [Try the user test](https://arko-basu.github.io/LiwaLoop/#test) · [See the software results](SOFTWARE-TESTS.md)
+**[Open the live app](https://arko-basu.github.io/LiwaLoop/)** · [Try the user test](https://arko-basu.github.io/LiwaLoop/#test) · [User test results](TESTS.md) · [Software checks](SOFTWARE-TESTS.md)
+
+**What we observed.** Both visitors saved the requested product. One found the right maker again. Neither completed a fully correct draft, and both final quantities were one. The next design change focuses on keeping the selected product and quantity together.
 
 The 46-second walkthrough uses fictional makers. It shows the working app, including the contact QR and the saved-card enquiry.
 
