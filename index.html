@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#412238">
+<title>Liwa Loop · Remember the maker</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#361e30;--plum:#49283f;--rose:#a83c23;--gold:#ffcc87;--cream:#faf6ec;--paper:#fffef9;--muted:#735f67;--line:#e0d6c8}
+body{margin:0;color:var(--ink);font:16px/1.45 'Segoe UI',Arial,sans-serif;background:var(--cream)}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0}
+button{font-size:14px;font-weight:650;padding:11px 16px;line-height:1.4;cursor:pointer;border:1px solid #d7cabb;border-radius:11px;background:var(--paper)}
+button:disabled{opacity:.55;cursor:default}
+button:hover:not(:disabled){background:#f6e6cf}
+button.dark,.dark{background:var(--plum);color:white;border-color:var(--plum)}
+button.dark:hover:not(:disabled){background:#6c3f60}
+button.hot{background:#b74423;color:#fff;border-color:#b74423}
+button.hot:hover:not(:disabled){background:#8e341d}
+:focus-visible{outline:3px solid #e28426;outline-offset:3px}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.wrap{width:min(1110px,92%);margin:auto}
+.bar,.brand,.row,.actions,nav,.hero,.bill,.inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar,.row,.hero,.bill{justify-content:space-between}
+.bar{min-height:80px}
+.brand{font:bold 29px Georgia,serif;letter-spacing:-1.3px}
+.brand svg{width:46px}
+nav{gap:4px}
+nav button{background:none;border:none;font-size:14px;padding:10px 15px;color:#68515d}
+nav button[aria-current=true]{background:#f7e7da;color:#933619}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.1;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.6vw,59px)}
+h2{font-size:clamp(27px,3vw,36px)}
+h3{font-size:18px}
+small,.small{font-size:13px;color:var(--muted)}
+p{color:var(--muted)}
+.eyebrow{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1.7px;font-weight:750;color:var(--rose)}
+.hero{padding:31px 0 25px;align-items:end}
+.hero p{margin-top:10px}
+.hero .eyebrow{margin-bottom:10px}
+.badge{font-size:12px;font-weight:650;padding:6px 12px;border-radius:20px;color:#704222;background:#f0e4ce}
+.layout{display:grid;grid-template-columns:minmax(290px, .85fr) minmax(0,1.7fr);gap:24px;align-items:start}
+.panel,.ticket{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px}
+.stack{display:grid;gap:16px}
+.tight{display:grid;gap:9px}
+.choice{background:var(--paper);display:flex;align-items:center;text-align:left;gap:16px;width:100%;padding:16px 14px;border-radius:16px;min-height:112px}
+.choice strong{display:block;font-size:18px;letter-spacing:-.4px;margin-bottom:2px}
+.choice .product{display:block;font-size:14px;font-weight:450;color:#6b505f;margin-top:3px}
+.choice .tag{display:block;color:var(--rose);letter-spacing:1px;text-transform:uppercase;font-size:10px;font-weight:700;margin-bottom:5px}
+.choice.selected{background:#fff5e7;border:2px solid #bc502f;padding:15px 13px}
+.choice .arrow{margin-left:auto;font-size:21px;font-weight:400}
+.icon{width:63px;flex:none;display:block}
+.note{font-size:14px;line-height:1.58;background:#f1e9da;padding:16px 18px;border-radius:13px;color:#6d524d}
+.note b{color:#402333}
+.ticket{padding:0;overflow:hidden;box-shadow:0 6px 0 #b09c8214}
+.ticket-top{background:#47253d;color:white;display:flex;align-items:center;justify-content:space-between;padding:23px 29px;gap:10px;position:relative;overflow:hidden}
+.ticket-top>div{position:relative;z-index:1}
+.ticket-top h2{font-size:clamp(30px,3.4vw,46px);margin:7px 0}
+.ticket-top p{color:#f1dccf;font-size:14px}
+.ticket-top .eyebrow{color:#ffd792}
+.ticket-top>svg{width:120px;flex:none}
+.ticket-top:after{content:"";height:5px;position:absolute;bottom:0;left:0;right:0;background:repeating-linear-gradient(115deg,#fcbb67 0 8px,#b64326 8px 16px,#ffebb4 16px 20px,#b64326 20px 24px)}
+.stub{display:grid;grid-template-columns:minmax(0,1fr) 181px;align-items:center;gap:20px;padding:21px 28px 18px}
+.stub h3{font:normal 27px/1.12 Georgia,serif;margin:5px 0}
+.ticket *{overflow-wrap:anywhere}
+.qr{text-align:center;font-size:12px;color:var(--muted)}
+.qr svg{width:166px;max-width:100%;height:auto;border:1px solid var(--line);border-radius:11px;display:block;margin:0 auto 5px}
+.hint{color:var(--muted);font-size:14px;margin-top:11px;max-width:380px}
+.stub .price{font-weight:650;margin-top:7px}
+.bottom{padding:19px 28px 24px;border-top:2px dashed #dfd4c5}
+.bottom .small{margin-top:10px}
+.actions{gap:8px}
+.actions button{flex:1 1 auto}
+.under{margin-top:21px}
+footer{padding:24px 0;border-top:1px solid var(--line);margin-top:32px;font-size:13px;color:var(--muted)}
+label{display:grid;gap:6px;font-size:14px;font-weight:650}
+input:not([type=checkbox]),textarea,select{border:1px solid #cdbcb0;background:white;padding:10px 11px;border-radius:9px;width:100%;font-size:16px;font-weight:400}
+textarea{resize:vertical;line-height:1.5}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--rose);margin:2px 4px 0 0;flex-shrink:0}
+.check{display:flex;flex-direction:row;align-items:flex-start;font-weight:450;gap:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.error{color:#962610;font-weight:600}
+#toast{position:fixed;bottom:17px;left:50%;transform:translateX(-50%);background:#382034;color:white;padding:13px 18px;border-radius:12px;box-shadow:0 3px 18px #3226;font-size:14px;z-index:4;max-width:95vw;width:max-content}
+.narrow{max-width:840px;margin:auto}
+.studyTop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.studycards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.studycards .choice{display:grid;gap:8px;align-content:start}
+.studycards .arrow{display:none}
+.success{background:#e4f0e2;color:#275536;padding:12px 16px;border-radius:12px}
+details summary{cursor:pointer;font-weight:600}
+#ask textarea{min-height:115px}
+.qty{display:flex;gap:9px;align-items:center}
+.qty input{width:76px;text-align:center}
+.plain{padding:0;border:0;text-decoration:underline;text-underline-offset:3px;background:none;font-weight:500}
+@media(max-width:890px){.layout{grid-template-columns:1fr}.wrap{max-width:720px}.bar{padding:12px 0}.hero{padding:22px 0 18px}.choice{min-height:74px;padding:10px 13px}.choice.selected{padding:9px 12px}.choice .icon{width:45px}.choice .tag{margin-bottom:0}.choice strong{font-size:16px}.listNote{display:none}.ticket-top>svg{width:92px}.actions button{font-size:14px}}
+@media(max-width:585px){.wrap{width:93%}.brand{font-size:25px}.brand svg{width:37px}.bar{gap:8px}nav{justify-content:space-between;width:100%}nav button{font-size:13px;padding:9px 6px}.hero p{font-size:14px}.panel{padding:17px}.layout{gap:15px}.ticket-top{padding:18px}.ticket-top>svg{width:67px}.ticket-top h2{font-size:27px}.stub{grid-template-columns:1fr 118px;gap:9px;padding:18px 13px}.stub h3{font-size:22px}.stub .hint{font-size:13px}.qr svg{width:115px}.bottom{padding:15px}.bottom button{font-size:13px;padding:10px 8px}.studycards{grid-template-columns:1fr}.studycards .choice{display:flex}.studycards .arrow{display:block}.pair{grid-template-columns:1fr}.hero h1{font-size:38px}.note{font-size:13px}.choice .product{font-size:13px}.stack{gap:13px}.badge{font-size:11px}.eyebrow{font-size:10px}.ticket-top .eyebrow{letter-spacing:1px}}
+@media print{header,footer,.hero,.side,.bottom,#ask,#toast{display:none!important}.layout{display:block}.ticket{max-width:760px;margin:1cm auto}.ticket-top{color:#241622;background:white}.ticket-top p,.ticket-top .eyebrow{color:#241622}.qr svg{width:46mm}.stub{grid-template-columns:1fr 50mm}}
+</style></head>
+<body>
+<header><div class="wrap bar"><div class="brand">
+<svg viewBox="0 0 52 40" aria-hidden="true"><path d="M25 19C18 -3 1 4 4 21S20 32 27 18 49 2 48 19 32 36 25 19" stroke="#b94522" stroke-width="5" fill="none"/><circle cx="26" cy="4" r="3.6" fill="#e1a137"/></svg>Liwa Loop</div>
+<nav aria-label="Main"><button data-nav="browse">Stalls</button><button data-nav="wallet" id="pocket">Saved (0)</button><button data-nav="maker">Make a card</button><button data-nav="study">User test</button></nav></div></header>
+<main class="wrap">
+<section id="market">
+<div class="hero"><div><span class="eyebrow">Al Dhafra &nbsp; / &nbsp; Liwa market</span><h1 id="title">Find that stall again.</h1><p id="intro">Save the maker and the exact product while you’re still at the market.</p></div><span class="badge" id="kind">Fictional stalls · Demo</span></div>
+<div class="layout">
+<div class="side stack">
+<div id="choices" class="tight"></div>
+<form id="builder" class="panel stack" hidden>
+<h2>Your stall</h2>
+<label>Business name<input id="business" placeholder="Your public trading name" required maxlength="32"></label>
+<label>Product and size<input id="product" placeholder="e.g. Date box, 500 g" maxlength="44" required></label>
+<div class="pair"><label>Stall code<input id="ref" placeholder="e.g. A12" pattern="[A-Za-z0-9]{1,8}" maxlength="8" required></label>
+<label>Price (AED)<input id="price" type="number" required min="0.01" max="99999" step="0.01" placeholder="35"></label></div>
+<label>Town or area<input id="area" maxlength="28" value="Liwa" required></label>
+<label>Public business phone<input id="phone" type="tel" required placeholder="+971 5X XXX XXXX"></label>
+<label class="check"><input type="checkbox" id="permission" required>I have permission to put this business number on a shareable contact card.</label>
+<p class="small">Use a public business number only. Card details stay on this device until you share a copy. Scan the QR to verify it before printing.</p>
+<button class="dark">Create contact card</button><div id="issue" class="error" role="alert"></div>
+</form>
+<div class="note listNote" id="aside"><b>Going home?</b> Save a card now. Later, open Saved to prepare an enquiry in English or Arabic without giving the stall your details.</div>
+</div>
+<div><div id="ticket"></div><div id="ask" class="panel stack under" hidden></div></div>
+</div></section>
+<section class="narrow" id="study" hidden>
+<div class="hero"><div><span class="eyebrow">Usability test &nbsp; / &nbsp; Fictional stalls</span><h1>Back from Liwa</h1><p>Can a visitor return to the right maker and draft an accurate enquiry?</p></div></div>
+<div id="exercise" class="panel stack"></div><div class="panel stack under" id="record" hidden></div></section>
+<footer><div class="row"><span>Liwa Loop &nbsp; / &nbsp; Al Dhafra, UAE</span><span>Works offline · No account or payments</span></div></footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<script id="core">
+'use strict';
+// All vendor examples are invented. Public contact details are entered only by an authorised seller.
+const samples=[
+ {name:'Dune Harvest',item:'Khalas dates · 500 g',area:'Liwa',code:'A12',price:35,phone:'',style:0,sample:true},
+ {name:'Palm & Thread',item:'Woven palm basket',area:'Madinat Zayed',code:'B07',price:60,phone:'',style:1,sample:true},
+ {name:'Salt & Clay',item:'Handmade coffee cup',area:'Al Mirfa',code:'C03',price:25,phone:'',style:2,sample:true}
+];
+const enc=new TextEncoder();
+const crlf='\r\n';
+const clean=v=>String(v).replace(/[\u0000-\u001f\u007f]/g,' ').trim().replace(/\s+/g,' ');
+const escapeField=s=>clean(s).replace(/[\\,;]/g,c=>'\\'+c);
+function contact(c){
+ const label=escapeField(c.name);
+ const note=[c.sample?'SAMPLE':'Liwa Loop',c.code,c.area,c.item,'AED '+c.price].join(' / ');
+ return ['BEGIN:VCARD','VERSION:3.0','N:'+label+';;;;','FN:'+label,
+ ...(c.phone?['TEL;TYPE=WORK,VOICE:'+c.phone]:[]),'NOTE:'+escapeField(note),'END:VCARD',''].join(crlf);
+}
+function draft(c,n,ar=false){
+ if(!Number.isInteger(n)||n<1||n>99)throw Error('Use a quantity from 1 to 99.');
+ if(ar)return 'مرحباً '+c.name+'، تعرفت عليكم في ليوا عند الكشك '+c.code+'. هل المنتج «'+c.item+'» متوفر بكمية '+n+'؟ أرجو تأكيد السعر وخيارات التوصيل أو الاستلام. شكراً لكم.';
+ return 'Hello '+c.name+', I visited stall '+c.code+' in Liwa. Do you have '+c.item+' available? Quantity: '+n+'. Please confirm the current price and delivery or pickup options. Thank you!';
+}
+function calendar(c,now=new Date()){
+ const iso=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const day=i=>iso(new Date(+now+i*86400000));
+ const wrap=s=>{let out='',bytes=0; for(const ch of s){const n=enc.encode(ch).length;if(bytes+n>73){out+=crlf+' ';bytes=1}out+=ch;bytes+=n}return out};
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Liwa Loop//Return Visit//EN','BEGIN:VEVENT',
+ 'UID:'+c.code+'-'+now.getTime()+'@liwaloop.invalid','DTSTAMP:'+iso(now),'DTSTART:'+day(30),'DTEND:'+iso(new Date(+now+30*86400000+900000)),
+ 'SUMMARY:'+escapeField('Revisit '+c.name+' / '+c.code),'DESCRIPTION:'+escapeField([c.item,c.area,c.phone||'Sample only'].join(' / ')),
+ 'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:Check your saved Liwa card','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(wrap).join(crlf);
+}
+// QR version 10-L, binary data, fixed checkerboard mask 0. No external service.
+function qr(payload){
+ const bytes=enc.encode(payload),size=57;
+ if(bytes.length>270)throw Error('This contact is too long. Shorten the product or business name.');
+ const bits=[];function append(x,n){for(let i=n-1;i>=0;i--)bits.push((x>>i)&1)}
+ append(7,4);append(26,8);append(4,4);append(bytes.length,16);for(const x of bytes)append(x,8);if(bytes.length<270)append(0,8);
+ const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((p,b)=>2*p+b,0));
+ for(let i=0;data.length<274;i++)data.push(i%2?17:236);
+ function mul(a,b){let p=0;while(b){if(b&1)p^=a;b>>=1;a<<=1;if(a&256)a^=285}return p}
+ let g=[1],alpha=1;
+ for(let i=0;i<18;i++){
+   const next=Array(g.length+1).fill(0);
+   g.forEach((v,j)=>{next[j]^=v;next[j+1]^=mul(v,alpha)});
+   g=next;alpha=mul(alpha,2);
+ }
+ const blocks=[data.slice(0,68),data.slice(68,136),data.slice(136,205),data.slice(205)];
+ const ecc=blocks.map(b=>{const p=b.concat(Array(18).fill(0));
+   for(let i=0;i<b.length;i++){const factor=p[i];g.forEach((v,j)=>p[i+j]^=mul(v,factor))}
+   return p.slice(-18);
+ });
+ bits.length=0;
+ for(const list of [blocks,ecc])for(let i=0;i<list[3].length;i++)for(const b of list)if(i<b.length)append(b[i],8);
+ const m=Array.from({length:size},()=>Array(size).fill(null));
+ const put=(x,y,b)=>{if(x>=0&&y>=0&&x<size&&y<size)m[y][x]=Number(!!b)};
+ for(let i=0;i<size;i++){put(6,i,i%2===0);put(i,6,i%2===0)}
+ function square(x,y,w){for(let j=-w;j<=w;j++)for(let i=-w;i<=w;i++){
+   const d=Math.max(Math.abs(i),Math.abs(j));put(x+i,y+j,w===4?d!==4&&d!==2:d!==1);
+ }}
+ for(const [x,y] of [[3,3],[3,53],[53,3]])square(x,y,4);
+ for(const x of [6,28,50])for(const y of [6,28,50])if(!((x===6&&y!==28)||(y===6&&x===50)))square(x,y,2);
+ const fmt=0x77c4,version=0xa4d3;
+ for(let i=0;i<15;i++){
+   const bit=(fmt>>i)&1;
+   if(i<8)put(8,i<6?i:i+1,bit);else put(i===8?7:14-i,8,bit);
+   if(i<8)put(56-i,8,bit);else put(8,42+i,bit);
+ }
+ put(8,49,1);
+ for(let i=0;i<18;i++){const x=46+i%3,y=Math.floor(i/3),b=version>>i&1;put(x,y,b);put(y,x,b)}
+ let up=true,k=0;
+ for(let x=56;x>0;x-=2){
+   if(x===6)x--;
+   for(let t=0;t<57;t++){
+    const y=up?56-t:t;
+    for(const xx of [x,x-1])if(m[y][xx]===null)put(xx,y,bits[k++]^Number((xx+y)%2===0));
+   }
+   up=!up;
+ }
+ if(k!==bits.length)throw Error('QR size mismatch.');
+ return m;
+}
+function verdict(t){return t.saved&&t.chosen===t.target&&t.quantity===t.requested}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[<>&"']/g,v=>'&#'+v.charCodeAt(0)+';');
+function read(key){
+ try{const a=JSON.parse(localStorage.getItem('liwaloop1-'+key));return Array.isArray(a)?a:[]}catch{return []}
+}
+function store(key,list){
+ try{localStorage.setItem('liwaloop1-'+key,JSON.stringify(list));return true}catch{return false}
+}
+function file(name,type,content){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+async function copy(id,btn){
+ const field=$(id);field.focus();field.select();
+ try{await navigator.clipboard.writeText(field.value);$(btn).textContent='Copied'}catch{toast('Text selected. Press Ctrl+C or use Copy.')}
+}
+function toast(str){$('toast').hidden=false;$('toast').textContent=str;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,3200)}
+function mark(i){
+ const shapes=[
+ '<path d="M49 78Q57 53 48 31M50 47Q32 26 15 49M50 44Q63 18 85 36M50 44Q70 35 83 56M50 42Q37 13 23 27M50 42Q46 21 60 14" stroke="#62334a" stroke-linecap="round" stroke-width="5" fill="none"/><g fill="#aa3d24"><ellipse cx="38" cy="54" rx="5" ry="8"/><ellipse cx="64" cy="54" rx="5" ry="8"/><ellipse cx="69" cy="64" rx="4" ry="7"/></g><path d="M23 81Q50 69 79 81" fill="none" stroke="#62334a" stroke-width="4" stroke-linecap="round"/>',
+ '<path d="M28 45C31 7 69 7 72 45" stroke="#493149" fill="none" stroke-width="5"/><path d="M16 42h68L72 77H28Z" fill="#9b472b"/><path d="M19 48h62M23 60l8-7 10 9 9-9 9 9 9-9 9 7M28 71h45" fill="none" stroke="#ffda8e" stroke-width="4"/>',
+ '<path d="M27 43h40L62 72H32ZM65 47Q91 47 78 61L64 64M22 77h52" stroke-width="5" stroke="#4e2d44" stroke-linejoin="round" fill="none"/><path d="M39 34Q27 22 39 14M54 34Q42 22 54 14" stroke="#ac4427" fill="none" stroke-linecap="round" stroke-width="4"/>'
+ ];
+ return '<svg class="icon" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="'+['#ffcd87','#eec3aa','#e9dabb'][i]+'"/>'+shapes[i]+'</svg>';
+}
+function showQR(c){
+ let path='';qr(contact(c)).forEach((row,y)=>row.forEach((v,x)=>{if(v)path+='M'+(x+4)+' '+(y+4)+'h1v1h-1z'}));
+ return '<svg role="img" aria-label="QR contact card for '+esc(c.name)+'" viewBox="0 0 65 65" shape-rendering="crispEdges"><rect width="65" height="65" fill="white"/><path d="'+path+'" fill="#160e15"/></svg>';
+}
+const safe=c=>c&&typeof c.name==='string'&&typeof c.item==='string'&&typeof c.area==='string'&&typeof c.sample==='boolean'&&/^[A-Z0-9]{1,8}$/.test(c.code)&&[0,1,2].includes(c.style)&&Number.isFinite(c.price)&&(!c.phone||/^\+971\d{8,9}$/.test(c.phone))&&enc.encode(contact(c)).length<=270;
+let saved=read('saved').filter(safe),view='browse',current=samples[0],custom=null;
+let logs=read('tasks').filter(t=>t&&Number.isFinite(t.seconds)&&Number.isInteger(t.quantity)&&(t.chosen==='NONE'||samples.some(c=>c.code===t.chosen))&&samples.some(c=>c.code===t.target)&&[1,2,3].includes(t.requested)&&Array.isArray(t.kept)&&t.kept.every(code=>samples.some(c=>c.code===code)));
+const same=(a,b)=>a&&b&&contact(a)===contact(b);
+function choice(c,i,active=false){
+ return '<button type="button" class="choice'+(active?' selected':'')+'" data-i="'+i+'">'+mark(c.style)+'<span><span class="tag">'+esc(c.code)+' &nbsp; / &nbsp; '+esc(c.area)+'</span><strong>'+esc(c.name)+'</strong><span class="product">'+esc(c.item)+'</span></span><span class="arrow">›</span></button>';
+}
+function nav(target){
+ view=target;$('market').hidden=view==='study';$('study').hidden=view!=='study';
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.nav===view)));
+ if(view==='study')studyHome();
+ else{
+  current=view==='browse'?samples[0]:view==='wallet'?saved[0]:custom;
+  redraw();
+ }
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.nav));
+function redraw(){
+ $('pocket').textContent='Saved ('+saved.length+')';
+ $('builder').hidden=view!=='maker';$('choices').hidden=$('aside').hidden=view==='maker';$('ask').hidden=true;
+ $('title').textContent={browse:'Find that stall again.',wallet:'Your saved makers.',maker:'Take your stall home.'}[view];
+ $('intro').textContent={browse:'Save the maker and the exact product while you’re still at the market.',wallet:'Open a card to prepare a follow-up or add a reminder to your calendar.',maker:'Give visitors a contact QR for one product, with your stall code and price.'}[view];
+ $('kind').textContent={browse:'Fictional stalls · Demo',wallet:'On this device',maker:'Seller tools'}[view];
+ const list=view==='wallet'?saved:samples;
+ $('choices').innerHTML=list.map((c,i)=>choice(c,i,same(c,current))).join('');
+ $('choices').querySelectorAll('button').forEach(b=>b.onclick=()=>{current=list[Number(b.dataset.i)];redraw();if(innerWidth<890)$('ticket').scrollIntoView({block:'nearest'})});
+ $('aside').textContent=view==='wallet'?'Cards stay in this browser where storage is available. Download a contact to keep a separate copy.':'Save a card now. Later, open Saved to prepare an enquiry in English or Arabic without giving the stall your details.';
+ if(!current){
+  $('ticket').innerHTML=view==='wallet'?'<div class="panel stack"><h2>No cards saved yet</h2><p>Choose a stall and save its card to find it here.</p><div><button class="dark" id="browseNow">Browse stalls</button></div></div>':'<div class="panel stack"><h2>From the counter to their contacts</h2><p>Enter your stall details, then create a card visitors can scan. The QR contains the product and your public business contact. It works without a website.</p><p class="note">Print the card and display it next to your product. Ask one visitor to scan and confirm the name, number and note before using it at the stall.</p></div>';
+  if($('browseNow'))$('browseNow').onclick=()=>nav('browse');return;
+ }
+ const c=current,has=saved.some(x=>same(c,x));
+ $('ticket').innerHTML='<article class="ticket"><div class="ticket-top"><div><span class="eyebrow">Stall '+esc(c.code)+' &nbsp; / &nbsp; '+esc(c.area)+'</span><h2>'+esc(c.name)+'</h2><p>'+ (c.sample?'Sample maker · No live contact':esc(c.phone))+'</p></div>'+mark(c.style)+'</div>'+
+ '<div class="stub"><div><span class="eyebrow">Keep this product</span><h3>'+esc(c.item)+'</h3><div class="price">AED '+esc(c.price)+(c.sample?' · Example price':' · At the stall')+'</div><p class="hint">Scan to save the contact. Look in the contact notes for the product, price and stall code.</p></div><div class="qr">'+showQR(c)+'Contact QR · vCard</div></div>'+
+ '<div class="bottom"><div class="actions">'+(view==='wallet'?'<button id="again" class="hot">Draft enquiry →</button>':has?'<button id="open" class="dark">View saved card →</button>':'<button id="saveCard" class="hot">＋ Save card</button>')+
+ '<button id="vcard">Download contact</button>'+(view==='wallet'?'<button id="remind">30-day reminder</button>':'<button id="print">Print card</button>')+'</div>'+
+ '<p class="small">'+(view==='wallet'?'Import the calendar file to set a reminder. No messages are sent.':c.sample?'Fictional example. To use a real approved contact, select Make a card.':'Please confirm the public phone number before sharing.')+'</p>'+
+ (view==='wallet'?'<button class="plain under" id="remove">Remove from saved</button>':'')+'</div></article>';
+ $('vcard').onclick=()=>file('Liwa-'+c.code+'.vcf','text/vcard;charset=utf-8',contact(c));
+ if($('print'))$('print').onclick=()=>window.print();
+ if($('saveCard'))$('saveCard').onclick=()=>{
+  saved.unshift(c);const ok=store('saved',saved);redraw();toast(ok?'Saved to this browser. Open Saved to find it again.':'Saved in this tab only. Download the contact before closing.');
+ };
+ if($('open'))$('open').onclick=()=>{nav('wallet');current=c;redraw()};
+ if($('again'))$('again').onclick=()=>enquiry(c);
+ if($('remind'))$('remind').onclick=()=>{file('Liwa-'+c.code+'.ics','text/calendar;charset=utf-8',calendar(c));toast('Import the downloaded event into your calendar.')};
+ if($('remove'))$('remove').onclick=()=>{if(!confirm('Remove this saved card from this browser?'))return;saved=saved.filter(x=>!same(x,c));store('saved',saved);current=saved[0];redraw()};
+}
+function enquiry(c){
+ $('ask').hidden=false;
+ $('ask').innerHTML='<div class="row"><h2>Ask the maker</h2><span class="badge">Draft only</span></div>'+
+ '<div class="pair"><label>Quantity<input id="qty" type="number" min="1" max="99" value="1" required></label><label>Message language<select id="lang"><option value="en">English</option><option value="ar">العربية</option></select></label></div>'+
+ '<div id="estimate" class="small"></div><textarea aria-label="Draft enquiry" id="message" readonly></textarea><div class="actions"><button id="copyDraft" class="dark">Copy enquiry</button></div><p class="small">'+(c.sample?'Practice only. This fictional stall has no contact number.':'Send manually to the approved contact if you wish. Confirm all details with the seller.')+'</p>';
+ function refresh(){
+  const n=$('qty').valueAsNumber,ar=$('lang').value==='ar',ok=Number.isInteger(n)&&n>0&&n<=99;
+  $('message').dir=ar?'rtl':'ltr';$('message').lang=ar?'ar':'en';
+  $('message').value=ok?draft(c,n,ar):'';
+  $('estimate').textContent=ok?'At the listed price · AED '+(n*c.price).toFixed(2)+' before delivery. Ask for the current price.':'Enter a whole number from 1 to 99.';
+  $('copyDraft').disabled=!ok;$('copyDraft').textContent='Copy enquiry';
+ }
+ $('qty').oninput=$('lang').onchange=refresh;$('copyDraft').onclick=()=>copy('message','copyDraft');refresh();$('ask').scrollIntoView({block:'nearest'});
+}
+$('builder').onsubmit=e=>{
+ e.preventDefault();$('issue').textContent='';
+ const c={name:clean($('business').value),item:clean($('product').value),area:clean($('area').value),code:clean($('ref').value).toUpperCase(),price:$('price').valueAsNumber,phone:$('phone').value.replace(/[\s()-]/g,''),style:0,sample:false};
+ if(![c.name,c.area,c.item].every(Boolean))return $('issue').textContent='Complete all three text fields.';
+ if(!/^\+971\d{8,9}$/.test(c.phone))return $('issue').textContent='Use a public UAE number with +971 and 8 or 9 digits.';
+ if(!safe(c))return $('issue').textContent='Shorten the product, location or business name to fit the QR.';
+ current=custom=c;redraw();$('ticket').scrollIntoView({block:'nearest'});
+};
+let session=null;
+function studyHome(){
+ session=null;
+ $('exercise').innerHTML='<h2>Visitor '+(logs.length+1)+'</h2><p>Give the device to a new participant. They will see a shopping task at a mock market, then try to follow up from home. The timer starts when they press Start.</p>'+
+ '<div class="note">This test uses a separate set of sample cards. It will leave your own saved cards unchanged. No order or message will be sent.</div>'+
+ '<label class="check"><input type="checkbox" id="agree">I am a new participant. I agree to share my anonymous task choices, time and optional comment in a public project report. The app stores results in this browser where available until cleared.</label>'+
+ '<div><button id="go" class="hot" disabled>Start visitor test →</button></div>';
+ $('agree').onchange=()=>$('go').disabled=!$('agree').checked;
+ $('go').onclick=()=>{
+  const i=logs.length%3;
+  session={at:new Date().toISOString(),target:samples[i].code,requested:[2,3,1][i],kept:[samples[(i+1)%3].code],start:performance.now()};
+  $('record').hidden=true;booth();
+ };
+ showRecord();
+}
+function booth(){
+ const target=samples.find(c=>c.code===session.target);
+ $('exercise').innerHTML='<span class="eyebrow">1 / 2 · At the market</span><h2>Save the card for '+esc(target.item)+'</h2><p>Once home, you will ask for <strong>'+session.requested+' units</strong> of this product. You have one other card saved from earlier.</p>'+
+ '<div class="studycards">'+samples.map((c,i)=>choice(c,i,session.kept.includes(c.code))).join('')+'</div><div id="testerCard"></div>'+
+ '<div class="actions"><button id="home" class="dark">Leave market →</button><button id="stop">Cancel test</button></div>';
+ $('exercise').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
+  const c=samples[Number(b.dataset.i)],has=session.kept.includes(c.code);
+  $('testerCard').innerHTML='<div class="note row"><div><strong>'+esc(c.name)+'</strong><br>'+esc(c.item)+' · AED '+c.price+'</div><button id="keep" class="hot" '+(has?'disabled':'')+'>'+(has?'Saved':'＋ Save card')+'</button></div>';
+  $('keep').onclick=()=>{session.kept.push(c.code);b.classList.add('selected');$('keep').textContent='Saved';$('keep').disabled=true};
+ });
+ $('home').onclick=atHome;$('stop').onclick=studyHome;
+}
+function atHome(){
+ const list=samples.filter(c=>session.kept.includes(c.code));
+ $('exercise').innerHTML='<span class="eyebrow">2 / 2 · Back home</span><h2>Find your maker and draft the enquiry</h2><p>Use the saved cards below. Choose the product and quantity you were asked for earlier.</p>'+
+ '<div class="tight">'+list.map((c,i)=>choice(c,i)).join('')+'</div><div id="testerDraft" class="stack"></div><div class="actions"><button id="unable">I couldn’t complete it</button><button id="stop">Cancel test</button></div>';
+ $('exercise').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
+  const c=list[Number(b.dataset.i)];
+  $('exercise').querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('selected',b===x));
+  $('testerDraft').innerHTML='<label>Quantity<input id="testqty" type="number" min="1" max="99" value="1"></label><div id="preview" class="note"></div><button id="lock" class="hot">Finish draft</button>';
+  const refresh=()=>{const n=$('testqty').valueAsNumber,ok=Number.isInteger(n)&&n>0&&n<=99;$('preview').textContent=ok?draft(c,n):'Enter 1 to 99 whole units.';$('lock').disabled=!ok};
+  $('testqty').oninput=refresh;refresh();
+  $('lock').onclick=()=>feedback(c.code,$('testqty').valueAsNumber);
+ });
+ $('unable').onclick=()=>feedback('NONE',0);$('stop').onclick=studyHome;
+}
+function feedback(code,qty){
+ const t=session;t.seconds=Math.round((performance.now()-t.start)/10)/100;delete t.start;t.chosen=code;t.quantity=qty;t.saved=t.kept.includes(t.target);
+ $('exercise').innerHTML='<h2>Thank you</h2><label>What made the task easy or difficult? (optional)<textarea id="feedback" maxlength="180" rows="3" placeholder="Leave out names, numbers and personal details."></textarea></label><div class="actions"><button class="hot" id="finish">Save my test</button><button id="stop">Discard</button></div>';
+ $('stop').onclick=studyHome;
+ $('finish').onclick=()=>{
+  t.note=clean($('feedback').value);logs.push(t);const ok=store('tasks',logs);studyHome();
+  $('exercise').insertAdjacentHTML('afterbegin','<div class="success">Test saved'+(ok?'.':' in this tab only. Download before closing.')+' See the results below.</div>');
+  $('record').scrollIntoView({block:'start'});
+ };
+}
+const counts=()=>({n:logs.length,correct:logs.filter(verdict).length,saved:logs.filter(t=>t.saved).length,mean:(logs.reduce((s,t)=>s+t.seconds,0)/logs.length).toFixed(1)});
+function studyText(){
+ const c=counts();
+ return 'Liwa Loop | Helping a visitor find the same maker again\n\nA visitor may remember the dates they tasted in Liwa but forget the stall and product size. The family producer loses the chance of another enquiry once the festival ends.\n\nI built an offline tool that creates a QR contact card for a specific product. The seller enters their public business number, stall code, product and price. A visitor can scan the QR into their contacts, or save a card in the browser, add a 30-day calendar event and prepare a follow-up in English or Arabic. The seller never needs a visitor list. The app takes no payment and sends no messages.\n\nIn '+c.n+' participant sessions with fictional stalls, visitors were asked to save a product, find it again in a simulated return home and prepare an enquiry for a given quantity. '+c.saved+'/'+c.n+' saved the intended product and '+c.correct+'/'+c.n+' completed the right draft. Mean task time was '+c.mean+' seconds. TESTS.md contains anonymous results. This measures task completion in a short session. A next pilot would ask consenting Liwa sellers to count code-matched enquiries and confirmed repeat purchases separately over 30 days.';
+}
+function report(){
+ const c=counts();
+ let s='# Liwa Loop | Visitor test\n\nExported '+new Date().toISOString()+' UTC. Fictional stalls. Each new session receives a product and quantity. One distractor card is already saved. Time runs from start to finishing a draft or reporting difficulty.\n\nCorrect card saved: '+c.saved+'/'+c.n+'. Correct seller, product and quantity: '+c.correct+'/'+c.n+'. Mean time: '+c.mean+' seconds.\n\n';
+ logs.forEach((t,i)=>{
+  const safeText=v=>String(v||'').replace(/[^\p{L}\p{N} .:?!,-]/gu,' ');
+  s+='## Visitor '+(i+1)+' | '+safeText(t.at)+'\n\nRequested '+t.target+' × '+t.requested+'. Wallet at departure: '+t.kept.join(', ')+'. Final choice: '+t.chosen+' × '+t.quantity+'. '+(verdict(t)?'Correct':'Incomplete or incorrect')+'. '+t.seconds+' seconds.\n\n';
+  if(t.note)s+='Comment (punctuation filtered): '+safeText(t.note)+'\n\n';
+ });
+ return s+'A12 = Khalas dates. B07 = woven palm basket. C03 = handmade coffee cup. NONE = could not complete.\n\nSelf-recorded usability results. This short exercise does not verify identity, QR scanning, long-term retention, actual enquiries, partnerships or sales.\n';
+}
+function showRecord(){
+ $('record').hidden=!logs.length;if(!logs.length)return;
+ const c=counts();
+ $('record').innerHTML='<h2>Saved sessions · '+c.n+'</h2><div class="pair"><div class="note">Right card saved<h2>'+c.saved+' / '+c.n+'</h2></div><div class="note">Accurate draft<h2>'+c.correct+' / '+c.n+'</h2></div></div><p>Mean time '+c.mean+' seconds. Only publish genuine results with permission. Check comments for personal information.</p>'+
+ '<div class="actions"><button id="copyResults">Copy results</button><button class="dark" id="download">Download TESTS.md</button><button id="more">Next participant ↑</button><button id="clear">Clear results</button></div>'+
+ '<details><summary>Review test log</summary><textarea rows="9" id="raw" readonly></textarea></details>'+
+ (logs.length>=2?'<h3>English project text</h3><p class="small">Use this with the matching test log once distinct real visitors have completed the tasks.</p><textarea id="submission" readonly rows="8"></textarea><div><button class="hot" id="copyProject">Copy project text</button></div>':'<p>A second person should try both steps before generating the submission text.</p>');
+ $('raw').value=report();
+ $('copyResults').onclick=async()=>{try{await navigator.clipboard.writeText(report());toast('Report copied. Check for private details before sharing.')}catch{$('raw').closest('details').open=true;$('raw').select();toast('Select Copy to share the report.')}};
+ $('download').onclick=()=>file('TESTS.md','text/markdown;charset=utf-8',report());
+ $('more').onclick=()=>{window.scrollTo(0,0);$('agree').focus()};
+ $('clear').onclick=()=>{if(confirm('Remove all participant results from this browser? Export your results first.')){logs=[];store('tasks',logs);studyHome()}};
+ if($('submission')){$('submission').value=studyText();$('copyProject').onclick=()=>copy('submission','copyProject')}
+}
+nav(location.hash==='#test'?'study':'browse');
+window.addEventListener('hashchange',()=>{if(!session&&location.hash==='#test')nav('study')});
+</script>
+</body></html>
